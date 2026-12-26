@@ -3,163 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1211">
 
   <title>Venginoads | Apps, Games &amp; Chrome Extensions</title>
   <meta name="description" content="Venginoads - Independent developer of Android apps, games and Chrome extensions.">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #0d1211;
       color: #f3f7f5;
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
+    a:focus-visible { outline: 2px solid #63e6be; outline-offset: 3px; }
 
-    header {
-      padding: 70px 0 50px;
-      border-bottom: 1px solid #24302d;
-    }
+    .container { width: min(1100px, 100% - 40px); margin: auto; }
+
+    header { padding: 52px 0 36px; }
 
     .brand {
       color: #63e6be;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: clamp(42px, 7vw, 72px);
+      font-size: clamp(40px, 7vw, 64px);
       line-height: 1.05;
       letter-spacing: -2px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .intro {
+    .intro { color: #aab8b4; font-size: 18px; max-width: 600px; margin-bottom: 20px; }
+
+    /* Section menu: stays at the top while scrolling */
+    .jump {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0d1211;
+      border-bottom: 1px solid #24302d;
+    }
+
+    .jump .container { display: flex; gap: 26px; }
+
+    .jump a {
       color: #aab8b4;
-      font-size: 19px;
-      max-width: 600px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 48px;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    main {
-      padding: 55px 0 80px;
-    }
+    .jump a:hover { color: #63e6be; }
+
+    main { padding: 36px 0 60px; }
+
+    section { scroll-margin-top: 72px; }
+    section + section { margin-top: 40px; }
 
     .section-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #82928d;
-      margin: 45px 0 18px;
+      font-size: 20px;
+      line-height: 1.3;
+      margin-bottom: 14px;
     }
 
-    .section-title:first-child {
-      margin-top: 0;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .card {
+      display: flex;
+      flex-direction: column;
       background: #151d1b;
       border: 1px solid #26332f;
-      border-radius: 20px;
-      padding: 30px;
-      margin-bottom: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      border-radius: 16px;
+      padding: 20px;
+      scroll-margin-top: 72px;
+      transition: border-color 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #4c7569;
-    }
+    .card:hover { border-color: #4c7569; }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 12px;
-    }
+    .card-header { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
 
-    .card h2 {
-      font-size: 27px;
-    }
-
-    .badge {
+    .icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
       background: #173c32;
       color: #63e6be;
-      padding: 5px 11px;
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
     }
 
-    .card p {
-      color: #aab8b4;
-      max-width: 700px;
-      margin-bottom: 22px;
-    }
+    .icon svg { width: 26px; height: 26px; }
+    #otter-empire .icon svg { width: 48px; height: 48px; }
 
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .card h3 { font-size: 18px; line-height: 1.25; }
+
+    .badge { color: #63e6be; font-size: 13px; font-weight: 600; }
+
+    .card p { color: #aab8b4; font-size: 15px; margin-bottom: 16px; }
+
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: auto; }
 
     .button {
       display: inline-block;
-      text-decoration: none;
       color: #08110e;
       background: #63e6be;
-      padding: 10px 17px;
+      padding: 0 15px;
       border-radius: 10px;
+      font-size: 15px;
       font-weight: 700;
+      line-height: 42px;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
       transition: opacity 0.2s ease;
     }
 
-    .button:hover {
-      opacity: 0.85;
+    a.button:hover { opacity: 0.85; }
+
+    .button.soon { color: #aab8b4; background: #222d2a; }
+
+    .legal {
+      color: #c5d1cd;
+      font-size: 14px;
+      line-height: 42px;
+      padding: 0 8px;
+      text-decoration: underline;
+      text-decoration-color: #4c5f59;
+      text-underline-offset: 4px;
     }
 
-    .button.secondary {
-      color: #d9e3e0;
-      background: #222d2a;
-      border: 1px solid #34423e;
-    }
+    .legal:hover { color: #63e6be; }
 
     footer {
       border-top: 1px solid #24302d;
-      padding: 28px 0;
-      color: #778681;
+      padding: 24px 0;
+      color: #82928d;
       font-size: 14px;
     }
 
-    @media (max-width: 600px) {
-      header {
-        padding: 50px 0 35px;
-      }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
-      .card {
-        padding: 23px;
-      }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 32px); }
 
-      .card-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+      header { padding: 32px 0 24px; }
+      h1 { letter-spacing: -1px; }
+      .intro { font-size: 17px; }
+      header .button { display: block; line-height: 48px; }
+
+      .jump .container { justify-content: space-between; gap: 12px; }
+
+      main { padding: 24px 0 40px; }
+      section + section { margin-top: 32px; }
+
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .card { padding: 16px; }
+
+      .links { flex-wrap: nowrap; }
+      .links .button { flex: 1; line-height: 46px; }
+      .links .legal { line-height: 46px; padding: 0 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -174,178 +202,170 @@
       Independent developer creating useful Android apps,
       engaging games and Chrome extensions.
     </p>
-    <div class="links" style="margin-top: 22px">
-      <a class="button" href="https://play.google.com/store/search?q=venginoads&amp;c=apps&amp;hl=it"
-         target="_blank" rel="noopener noreferrer">View all apps on Google Play</a>
-    </div>
+    <a class="button" href="https://play.google.com/store/search?q=venginoads&amp;c=apps&amp;hl=it"
+       target="_blank" rel="noopener noreferrer">View all apps on Google Play</a>
   </div>
 </header>
 
+<nav class="jump" aria-label="Sections">
+  <div class="container">
+    <a href="#apps">Apps</a>
+    <a href="#games">Games</a>
+    <a href="#extensions">Chrome Extensions</a>
+  </div>
+</nav>
+
 <main class="container">
 
-  <div class="section-title">Apps</div>
+  <section id="apps">
+    <h2 class="section-title">Apps</h2>
+    <div class="grid">
 
-  <article class="card">
-    <div class="card-header">
-      <h2>DueScan</h2>
-      <span class="badge">Android</span>
+      <article class="card" id="duescan">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18"/></svg></span>
+          <div>
+            <h3>DueScan</h3>
+            <span class="badge">Android</span>
+          </div>
+        </div>
+        <p>Scan documents, create PDFs and keep track of important expiry dates and reminders — all from one simple app.</p>
+        <div class="links">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.venginoads.duescan"
+             target="_blank" rel="noopener noreferrer" aria-label="DueScan on Google Play">Google Play</a>
+          <a class="legal" href="/privacy/duescan/" aria-label="DueScan Privacy Policy">Privacy</a>
+          <a class="legal" href="/termini-di-servizio/duescan.html" aria-label="DueScan Terms of Service">Terms</a>
+        </div>
+      </article>
+
+      <article class="card" id="dockpdf">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4M9 12h6M9 16h4"/></svg></span>
+          <div>
+            <h3>Dock PDF Converter</h3>
+            <span class="badge">Android</span>
+          </div>
+        </div>
+        <p>Open P7M documents, view XML invoices and EML emails, extract attachments and combine PDFs and images into a single PDF — with document processing on your device.</p>
+        <div class="links">
+          <a class="button" href="https://play.google.com/store/apps/details?id=it.docpdfconverter"
+             target="_blank" rel="noopener noreferrer" aria-label="Dock PDF Converter on Google Play">Google Play</a>
+          <a class="legal" href="/privacy/DockPDFConverter/" aria-label="Dock PDF Converter Privacy Policy">Privacy</a>
+          <a class="legal" href="/termini-di-servizio/dockpdf.html" aria-label="Dock PDF Converter Terms of Service">Terms</a>
+        </div>
+      </article>
     </div>
+  </section>
 
-    <p>
-      Scan documents, create PDFs and keep track of important
-      expiry dates and reminders — all from one simple app.
-    </p>
+  <section id="games">
+    <h2 class="section-title">Games</h2>
+    <div class="grid">
 
-    <div class="links">
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.venginoads.duescan"
-         target="_blank" rel="noopener noreferrer">Google Play</a>
-      <a class="button secondary" href="/privacy/duescan/">
-        Privacy Policy
-      </a>
-      <a class="button secondary" href="/termini-di-servizio/duescan.html">
-        Terms of Service
-      </a>
+      <article class="card" id="otter-empire">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 128 128"><rect width="128" height="128" fill="#13506B"/><circle cx="34" cy="38" r="12" fill="#5A3420"/><circle cx="94" cy="38" r="12" fill="#5A3420"/><circle cx="64" cy="66" r="44" fill="#7A4A2B"/><ellipse cx="64" cy="80" rx="28" ry="22" fill="#F3E3C3"/><circle cx="48" cy="58" r="6" fill="#2A1A10"/><circle cx="80" cy="58" r="6" fill="#2A1A10"/><ellipse cx="64" cy="74" rx="8" ry="5" fill="#2A1A10"/><path d="M56 84 Q64 92 72 84" stroke="#2A1A10" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+          <div>
+            <h3>Otter Empire Survival</h3>
+            <span class="badge">Game</span>
+          </div>
+        </div>
+        <p>Build and defend a colony of sea otters: gather resources, raise buildings, send otters exploring and hold off sharks and storms. Single-player.</p>
+        <div class="links">
+          <span class="button soon">Coming soon</span>
+          <a class="legal" href="/privacy/otter-empire/" aria-label="Otter Empire Survival Privacy Policy">Privacy</a>
+          <a class="legal" href="/termini-di-servizio/otter-empire.html" aria-label="Otter Empire Survival Terms of Service">Terms</a>
+        </div>
+      </article>
+
+      <article class="card" id="mountain-goat-jumper">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 9 7l4 7 2.500-4L22 20zM7 11l2 1.500L11 11"/></svg></span>
+          <div>
+            <h3>Mountain Goat Jumper</h3>
+            <span class="badge">Game</span>
+          </div>
+        </div>
+        <p>Climb higher, overcome obstacles and reach the summit in this challenging mountain adventure.</p>
+        <div class="links">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.mountaingoatjumper.game"
+             target="_blank" rel="noopener noreferrer" aria-label="Mountain Goat Jumper on Google Play">Google Play</a>
+          <a class="legal" href="/privacy/mountain-goat-jumper/" aria-label="Mountain Goat Jumper Privacy Policy">Privacy</a>
+          <a class="legal" href="/termini-di-servizio/mountain-goat-jumper.html" aria-label="Mountain Goat Jumper Terms of Service">Terms</a>
+        </div>
+      </article>
+
+      <article class="card" id="spaceface">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.500 2.500 5 6 5 10l-2 5H9l-2-5c0-4 1.500-7.500 5-10zM7 12l-3 4v3l5-2M17 12l3 4v3l-5-2M12 20v2"/><circle cx="12" cy="10" r="2"/></svg></span>
+          <div>
+            <h3>SpaceFace</h3>
+            <span class="badge">Game</span>
+          </div>
+        </div>
+        <p>Put your face in the ship and blast through waves of aliens, bosses, black holes and secret bosses in this arcade space shooter.</p>
+        <div class="links">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.venginoads.spaceface"
+             target="_blank" rel="noopener noreferrer" aria-label="SpaceFace on Google Play">Google Play</a>
+          <a class="legal" href="/privacy/spaceface/" aria-label="SpaceFace Privacy Policy">Privacy</a>
+          <a class="legal" href="/termini-di-servizio/spaceface.html" aria-label="SpaceFace Terms of Service">Terms</a>
+        </div>
+      </article>
     </div>
-  </article>
+  </section>
 
-  <article class="card">
-    <div class="card-header">
-      <h2>Dock PDF Converter</h2>
-      <span class="badge">Android</span>
+  <section id="extensions">
+    <h2 class="section-title">Chrome Extensions</h2>
+    <div class="grid">
+
+      <article class="card" id="schemacheck-pro">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-1M9 12l2 2 4-4"/></svg></span>
+          <div>
+            <h3>SchemaCheck Pro</h3>
+            <span class="badge">Chrome</span>
+          </div>
+        </div>
+        <p>Check JSON-LD structured data on e-commerce product pages. Scan individual pages or product links from the current category, review errors and warnings, and export reports as CSV or JSON.</p>
+        <div class="links">
+          <a class="button" href="https://chromewebstore.google.com/detail/schemacheck-pro/ffoelodmnphkhkakohmgjgfkmbealohk"
+             target="_blank" rel="noopener noreferrer" aria-label="SchemaCheck Pro on Chrome Web Store">Chrome Web Store</a>
+          <a class="legal" href="/privacy/schemacheck-pro/" aria-label="SchemaCheck Pro Privacy Policy">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="vengipanel">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6M6 14v6M12 4v2M12 10v10M18 4v9M18 17v3M4 12h4M10 8h4M16 15h4"/></svg></span>
+          <div>
+            <h3>VengiPanel (TabTune)</h3>
+            <span class="badge">Chrome</span>
+          </div>
+        </div>
+        <p>Adjust tab volume, shape your sound with a five-band equalizer, and control page brightness, blue light and themes from one popup.</p>
+        <div class="links">
+          <a class="button" href="https://chromewebstore.google.com/detail/vengipanel-%E2%80%93-volume-brigh/mcekngaieocjjjcngakdiglodifjlfje"
+             target="_blank" rel="noopener noreferrer" aria-label="VengiPanel (TabTune) on Chrome Web Store">Chrome Web Store</a>
+          <a class="legal" href="/privacy/tabtune/" aria-label="VengiPanel (TabTune) Privacy Policy">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="vengiadless">
+        <div class="card-header">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6zM9 9l6 6M15 9l-6 6"/></svg></span>
+          <div>
+            <h3>VengiAdless</h3>
+            <span class="badge">Chrome</span>
+          </div>
+        </div>
+        <p>Block intrusive ads, pop-ups, unwanted redirects and video overlays. Choose from three protection modes and customize your browsing experience. Free, open source and telemetry-free.</p>
+        <div class="links">
+          <a class="button" href="https://chromewebstore.google.com/detail/vengiadless/opjllcagoahgekambnlgmjafjcjfghij"
+             target="_blank" rel="noopener noreferrer" aria-label="VengiAdless on Chrome Web Store">Chrome Web Store</a>
+          <a class="legal" href="/privacy/vengiadless/" aria-label="VengiAdless Privacy Policy">Privacy</a>
+        </div>
+      </article>
     </div>
-
-    <p>
-      Open P7M documents, view XML invoices and EML emails,
-      extract attachments and combine PDFs and images into
-      a single PDF — with document processing on your device.
-    </p>
-
-    <div class="links">
-      <a class="button" href="https://play.google.com/store/apps/details?id=it.docpdfconverter"
-         target="_blank" rel="noopener noreferrer">Google Play</a>
-      <a class="button secondary" href="/privacy/DockPDFConverter/">
-        Privacy Policy
-      </a>
-      <a class="button secondary" href="/termini-di-servizio/dockpdf.html">
-        Terms of Service
-      </a>
-    </div>
-  </article>
-
-  <div class="section-title">Games</div>
-
-  <article class="card">
-    <div class="card-header">
-      <h2>Mountain Goat Jumper</h2>
-      <span class="badge">Game</span>
-    </div>
-
-    <p>
-      Climb higher, overcome obstacles and reach the summit
-      in this challenging mountain adventure.
-    </p>
-
-    <div class="links">
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.mountaingoatjumper.game"
-         target="_blank" rel="noopener noreferrer">Google Play</a>
-      <a class="button secondary" href="/privacy/mountain-goat-jumper/">
-        Privacy Policy
-      </a>
-      <a class="button secondary" href="/termini-di-servizio/mountain-goat-jumper.html">
-        Terms of Service
-      </a>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="card-header">
-      <h2>SpaceFace</h2>
-      <span class="badge">Game</span>
-    </div>
-
-    <p>
-      Put your face in the ship and blast through waves of aliens,
-      bosses, black holes and secret bosses in this arcade space shooter.
-    </p>
-
-    <div class="links">
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.venginoads.spaceface"
-         target="_blank" rel="noopener noreferrer">Google Play</a>
-      <a class="button secondary" href="/privacy/spaceface/">
-        Privacy Policy
-      </a>
-      <a class="button secondary" href="/termini-di-servizio/spaceface.html">
-        Terms of Service
-      </a>
-    </div>
-  </article>
-
-  <div class="section-title">Chrome Extensions</div>
-
-  <article class="card">
-    <div class="card-header">
-      <h2>SchemaCheck Pro</h2>
-      <span class="badge">Chrome</span>
-    </div>
-
-    <p>
-      Check JSON-LD structured data on e-commerce product pages.
-      Scan individual pages or product links from the current category,
-      review errors and warnings, and export reports as CSV or JSON.
-    </p>
-
-    <div class="links">
-      <a class="button" href="https://chromewebstore.google.com/detail/schemacheck-pro/ffoelodmnphkhkakohmgjgfkmbealohk"
-         target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
-      <a class="button secondary" href="/privacy/schemacheck-pro/">Privacy Policy</a>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="card-header">
-      <h2>VengiPanel (TabTune)</h2>
-      <span class="badge">Chrome</span>
-    </div>
-  
-    <p>
-      Adjust tab volume, shape your sound with a five-band equalizer,
-      and control page brightness, blue light and themes from one popup.
-    </p>
-  
-    <div class="links">
-      <a class="button" href="https://chromewebstore.google.com/detail/vengipanel-%E2%80%93-volume-brigh/mcekngaieocjjjcngakdiglodifjlfje"
-         target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
-      <a class="button secondary" href="/privacy/tabtune/">Privacy Policy</a>
-    </div>
-  </article>
-
-    <article class="card" id="vengiadless">
-    <div class="card-header">
-      <h2>VengiAdless</h2>
-      <span class="badge">Chrome</span>
-    </div>
-
-    <p>
-      Block intrusive ads, pop-ups, unwanted redirects and
-      video overlays. Choose from three protection modes
-      and customize your browsing experience.
-      Free, open source and telemetry-free.
-    </p>
-
-    <div class="links">
-      <a class="button"
-         href="https://chromewebstore.google.com/detail/vengiadless/opjllcagoahgekambnlgmjafjcjfghij"
-         target="_blank"
-         rel="noopener noreferrer">
-        Chrome Web Store
-      </a>
-
-      <a class="button secondary"
-         href="/privacy/vengiadless/">
-        Privacy Policy
-      </a>
-    </div>
-  </article>
+  </section>
 
 </main>
 
@@ -357,4 +377,3 @@
 
 </body>
 </html>
-
